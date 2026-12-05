@@ -1,0 +1,30 @@
+{
+  "name": "enki-duplicates-finder",
+  "productName": "Enki Duplicates Finder",
+  "version": "1.0.0",
+  "description": "Enki Duplicates Finder - Professional, high-performance desktop duplicate scanning and disk cleanup application",
+  "main": "src/main.js",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "start": "tauri dev",
+    "electron": "electron ."
+  },
+  "keywords": [
+    "duplicate-finder",
+    "disk-cleaner",
+    "exact-duplicate",
+    "smart-duplicate",
+    "merkle-folder-duplicate",
+    "perceptual-hash",
+    "hardlink",
+    "electron"
+  ],
+  "author": "Mahdi Kareem",
+  "license": "MIT",
+  "devDependencies": {
+    "@heroicons/react": "^2.2.0",
+    "heroicons": "^2.2.0"
+  }
+}

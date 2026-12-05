@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Rust / Tauri build artifacts
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Local packaged binaries (uploaded to GitHub Releases)
+dist-packages/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

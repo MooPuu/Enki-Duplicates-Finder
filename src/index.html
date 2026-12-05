@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enki Duplicates Finder</title>
+  <link rel="icon" type="image/svg+xml" href="app-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Global Top Header Bar (Spanning across entire window, logo & name at center top) -->
+  <header class="global-top-bar">
+    <div class="global-brand-center">
+      <div class="global-brand-logo-wrap">
+        <img src="app-icon.svg" alt="Enki Duplicates Finder" class="global-brand-logo" width="30" height="30">
+      </div>
+      <div class="global-brand-text">
+        <h1 class="global-brand-title" data-i18n="app_name">Enki Duplicates Finder</h1>
+        <span class="brand-badge">PRO</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Body Layout Container (Sidebar + Main View) -->
+  <div class="app-body-container">
+    <!-- Modern Sleek Sidebar Navigation -->
+    <aside class="sidebar">
+      <nav class="nav-group">
+        <!-- 1. Scan & Clean -->
+        <button class="nav-btn active" data-view="view-scan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" clip-rule="evenodd"/>
+          </svg>
+          <span data-i18n="nav_scan">Scan & Clean</span>
+        </button>
+
+        <!-- 2. Visual Analytics -->
+        <button class="nav-btn" data-view="view-analytics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M2.25 13.5a8.25 8.25 0 0 1 8.25-8.25.75.75 0 0 1 .75.75v6.75H18a.75.75 0 0 1 .75.75 8.25 8.25 0 0 1-16.5 0Z" clip-rule="evenodd"/>
+            <path fill-rule="evenodd" d="M12.75 3a.75.75 0 0 1 .75-.75 8.25 8.25 0 0 1 8.25 8.25.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75V3Z" clip-rule="evenodd"/>
+          </svg>
+          <span data-i18n="nav_analytics">Visual Analytics</span>
+        </button>
+
+        <!-- 3. Advanced Options -->
+        <button class="nav-btn" data-view="view-options">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.75 12.75h1.5a.75.75 0 0 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM12 6a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 6ZM12 18a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 18ZM3.75 6.75h1.5a.75.75 0 1 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM5.25 18.75h-1.5a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 0 1.5ZM3 12a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 3 12ZM9 3.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM12.75 12a2.25 2.25 0 1 1 4.5 0 2.25 2.25 0 0 1-4.5 0ZM9 15.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z"/>
+          </svg>
+          <span data-i18n="nav_options">Options</span>
+        </button>
+
+        <!-- 4. Smart Rules -->
+        <button class="nav-btn" data-view="view-rules">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z" clip-rule="evenodd"/>
+          </svg>
+          <span data-i18n="nav_rules">Smart Rules</span>
+        </button>
+
+        <!-- 5. Settings -->
+        <button class="nav-btn" data-view="view-settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M11.078 2.25c-.917 0-1.699.663-1.85 1.567L9.05 4.889c-.02.12-.115.26-.297.348a7.493 7.493 0 0 0-.986.57c-.166.115-.334.126-.45.083L6.3 5.508a1.875 1.875 0 0 0-2.282.819l-.922 1.597a1.875 1.875 0 0 0 .432 2.385l.84.692c.095.078.17.229.154.43a7.598 7.598 0 0 0 0 1.139c.015.2-.059.352-.153.43l-.841.692a1.875 1.875 0 0 0-.432 2.385l.922 1.597a1.875 1.875 0 0 0 2.282.818l1.019-.382c.115-.043.283-.031.45.082.312.214.641.405.985.57.182.088.277.228.297.35l.178 1.071c.151.904.933 1.567 1.85 1.567h1.844c.916 0 1.699-.663 1.85-1.567l.178-1.072c.02-.12.114-.26.297-.349.344-.165.673-.356.985-.57.167-.114.335-.125.45-.082l1.02.382a1.875 1.875 0 0 0 2.28-.819l.923-1.597a1.875 1.875 0 0 0-.432-2.385l-.84-.692c-.095-.078-.17-.229-.154-.43a7.614 7.614 0 0 0 0-1.139c-.016-.2.059-.352.153-.43l.84-.692c.708-.582.891-1.59.433-2.385l-.922-1.597a1.875 1.875 0 0 0-2.282-.818l-1.02.382c-.114.043-.282.031-.449-.083a7.49 7.49 0 0 0-.985-.57c-.183-.087-.277-.227-.297-.348l-.179-1.072a1.875 1.875 0 0 0-1.85-1.567h-1.843ZM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z" clip-rule="evenodd"/>
+          </svg>
+          <span data-i18n="nav_settings">Settings</span>
+        </button>
+
+        <!-- 6. About -->
+        <button class="nav-btn" data-view="view-about">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 0 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/>
+          </svg>
+          <span data-i18n="nav_about">About</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="engine-badge">Rust Native · 64-bit</span>
+      </div>
+    </aside>
+
+    <!-- Main View Container -->
+    <main class="main-view">
+
+      <!-- VIEW 1: Scan & Clean (Modern Sleek Workspace) -->
+      <section id="view-scan" class="view-panel active">
+        <!-- Modern Hero Staging Canvas -->
+      <div class="hero-staging-card">
+        <!-- Interactive Drop Canvas -->
+        <div id="drop-zone" class="modern-drop-canvas">
+          <div class="drop-canvas-inner">
+            <div class="drop-icon-pulse">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M19.5 21a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-5.379a.75.75 0 0 1-.53-.22L11.47 3.66A2.25 2.25 0 0 0 9.879 3H4.5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h15Zm-6.75-10.5a.75.75 0 0 0-1.5 0v2.25H9a.75.75 0 0 0 0 1.5h2.25v2.25a.75.75 0 0 0 1.5 0v-2.25H15a.75.75 0 0 0 0-1.5h-2.25V10.5Z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <h3 data-i18n="drop_folders">Drop folders anywhere here or click to browse</h3>
+            <p data-i18n="drop_folders_sub">Scans across all internal/external disks, asset packs, and archives</p>
+            
+            <div class="drop-actions-row">
+              <button id="btn-scan-entire-pc" class="btn btn-primary-glass">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 5.25a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-4.72l.47 2.055H18a.75.75 0 0 1 0 1.5H6a.75.75 0 0 1 0-1.5h3.75l.47-2.055H5.25a3 3 0 0 1-3-3v-9Zm3-1.5a1.5 1.5 0 0 0-1.5 1.5v9a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-9a1.5 1.5 0 0 0-1.5-1.5H5.25Z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="scan_entire_pc">Scan Entire Computer</span>
+              </button>
+              <button id="btn-select-drives" class="btn btn-ghost-glass">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.5 21a3 3 0 0 0 3-3v-4.5a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3V18a3 3 0 0 0 3 3h15ZM1.5 10.146V6a3 3 0 0 1 3-3h15a3 3 0 0 1 3 3v4.146A4.483 4.483 0 0 0 19.5 9h-15a4.483 4.483 0 0 0-3 1.146Z" />
+                </svg>
+                <span data-i18n="select_drives">Select Drive(s)</span>
+              </button>
+              <button id="btn-add-folders" class="btn btn-ghost-glass">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M19.5 21a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-5.379a.75.75 0 0 1-.53-.22L11.47 3.66A2.25 2.25 0 0 0 9.879 3H4.5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h15Zm-6.75-10.5a.75.75 0 0 0-1.5 0v2.25H9a.75.75 0 0 0 0 1.5h2.25v2.25a.75.75 0 0 0 1.5 0v-2.25H15a.75.75 0 0 0 0-1.5h-2.25V10.5Z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="add_folders">Add Folders</span>
+              </button>
+              <button id="btn-clear-folders" class="btn btn-ghost-glass" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="clear_all">Clear All</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Staged Folder Chips List -->
+        <div id="folder-list" class="staged-folder-chips"></div>
+
+        <!-- Master Reference Directory Pill -->
+        <div class="master-folder-pill-card">
+          <div class="master-info-side">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent);">
+              <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/>
+            </svg>
+            <span class="master-lbl" data-i18n="master_folder_label">Designated Master Folder:</span>
+            <span id="master-folder-path" class="master-val" data-i18n="no_master">No master folder designated</span>
+          </div>
+          <div class="master-action-side">
+            <button id="btn-select-master" class="btn btn-sm btn-ghost" data-i18n="choose_master">Choose Master Folder</button>
+            <button id="btn-clear-master" class="btn btn-sm btn-ghost" style="display:none;" data-i18n="clear_master">Clear</button>
+          </div>
+        </div>
+
+        <!-- Scope Presets Bar (NEW FEATURE) -->
+        <div class="scope-presets-row">
+          <span class="preset-label" data-i18n="preset_label">Scope:</span>
+          <div class="preset-chips-wrap">
+            <button class="preset-chip active" data-preset="all">
+              <span data-i18n="preset_all">All Files</span>
+            </button>
+            <button class="preset-chip" data-preset="media">
+              <span data-i18n="preset_media">Photos &amp; Videos</span>
+            </button>
+            <button class="preset-chip" data-preset="audio">
+              <span data-i18n="preset_audio">Music &amp; Audio</span>
+            </button>
+            <button class="preset-chip" data-preset="archives">
+              <span data-i18n="preset_archives">Archives &amp; Packs</span>
+            </button>
+            <button class="preset-chip" data-preset="docs">
+              <span data-i18n="preset_docs">Documents &amp; Code</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Segmented Mode Pills -->
+        <div class="segmented-mode-bar">
+          <button class="mode-pill active" data-mode="exact">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16.5 7.5h-9v9h9v-9Z"/>
+              <path fill-rule="evenodd" d="M8.25 2.25A.75.75 0 0 1 9 3v.75h2.25V3a.75.75 0 0 1 1.5 0v.75H15V3a.75.75 0 0 1 1.5 0v.75h.75a3 3 0 0 1 3 3v.75H21A.75.75 0 0 1 21 9h-.75v2.25H21a.75.75 0 0 1 0 1.5h-.75V15H21a.75.75 0 0 1 0 1.5h-.75v.75a3 3 0 0 1-3 3h-.75V21a.75.75 0 0 1-1.5 0v-.75h-2.25V21a.75.75 0 0 1-1.5 0v-.75H9V21a.75.75 0 0 1-1.5 0v-.75h-.75a3 3 0 0 1-3-3v-.75H3A.75.75 0 0 1 3 15h.75v-2.25H3a.75.75 0 0 1 0-1.5h.75V9H3a.75.75 0 0 1 0-1.5h.75v-.75a3 3 0 0 1 3-3h.75V3a.75.75 0 0 1 .75-.75ZM6 6.75A.75.75 0 0 1 6.75 6h10.5a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75H6.75a.75.75 0 0 1-.75-.75V6.75Z" clip-rule="evenodd"/>
+            </svg>
+            <span data-i18n="mode_exact">Exact Binary</span>
+          </button>
+
+          <button class="mode-pill" data-mode="smart">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.644 1.59a.75.75 0 0 1 .712 0l9.75 5.25a.75.75 0 0 1 0 1.32l-9.75 5.25a.75.75 0 0 1-.712 0l-9.75-5.25a.75.75 0 0 1 0-1.32l9.75-5.25Z"/>
+              <path d="m3.265 10.602 7.668 4.129a2.25 2.25 0 0 0 2.134 0l7.668-4.13 1.37.739a.75.75 0 0 1 0 1.32l-9.75 5.25a.75.75 0 0 1-.71 0l-9.75-5.25a.75.75 0 0 1 0-1.32l1.37-.738Z"/>
+              <path d="m10.933 19.231-7.668-4.13-1.37.739a.75.75 0 0 0 0 1.32l9.75 5.25c.221.12.489.12.71 0l9.75-5.25a.75.75 0 0 0 0-1.32l-1.37-.738-7.668 4.13a2.25 2.25 0 0 1-2.134-.001Z"/>
+            </svg>
+            <span data-i18n="mode_smart">Smart Content</span>
+          </button>
+
+          <button class="mode-pill" data-mode="folder">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.5 21a3 3 0 0 0 3-3v-4.5a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3V18a3 3 0 0 0 3 3h15ZM1.5 10.146V6a3 3 0 0 1 3-3h5.379a2.25 2.25 0 0 1 1.59.659l2.122 2.121c.14.141.331.22.53.22H19.5a3 3 0 0 1 3 3v1.146A4.483 4.483 0 0 0 19.5 9h-15a4.483 4.483 0 0 0-3 1.146Z"/>
+            </svg>
+            <span data-i18n="mode_folder">Folder Tree</span>
+          </button>
+
+          <button class="mode-pill" data-mode="fuzzy">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M1.5 6a2.25 2.25 0 0 1 2.25-2.25h16.5A2.25 2.25 0 0 1 22.5 6v12a2.25 2.25 0 0 1-2.25 2.25H3.75A2.25 2.25 0 0 1 1.5 18V6ZM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0 0 21 18v-1.94l-2.69-2.689a1.5 1.5 0 0 0-2.12 0l-.88.879.97.97a.75.75 0 1 1-1.06 1.06l-5.16-5.159a1.5 1.5 0 0 0-2.12 0L3 16.061Zm10.125-7.81a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Z" clip-rule="evenodd"/>
+            </svg>
+            <span data-i18n="mode_fuzzy">Similar Media</span>
+          </button>
+        </div>
+
+        <input type="hidden" id="select-mode" value="exact">
+
+        <div id="mode-description" class="mode-description-badge" data-i18n="mode_exact_desc">
+          Tier 1 Size -> Tier 2 64KB Head/Tail Hash -> Tier 3 Streaming SHA-256 (100% Bit-for-bit guarantee)
+        </div>
+
+        <!-- Collapsible Filters Toggle Button -->
+        <button id="btn-toggle-filters" class="filters-toggle-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.75 12.75h1.5a.75.75 0 0 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM12 6a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 6ZM12 18a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 18ZM3.75 6.75h1.5a.75.75 0 1 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM5.25 18.75h-1.5a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 0 1.5ZM3 12a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 3 12ZM9 3.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM12.75 12a2.25 2.25 0 1 1 4.5 0 2.25 2.25 0 0 1-4.5 0ZM9 15.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z"/>
+          </svg>
+          <span data-i18n="advanced_filters_toggle">Filters &amp; Safety Limits</span>
+          <span class="chevron-arrow">▾</span>
+        </button>
+
+        <!-- Advanced Filters Collapsible Drawer -->
+        <div id="filters-drawer" class="filters-drawer" style="display:none;">
+          <div class="filters-grid">
+            <div class="filter-field">
+              <label for="input-filetypes" data-i18n="filter_types">File Type Filter</label>
+              <input type="text" id="input-filetypes" placeholder="e.g. rar, zip, fbx, png, mp4">
+            </div>
+            <div class="filter-field">
+              <label for="input-minsize" data-i18n="min_size">Min Size (KB)</label>
+              <input type="number" id="input-minsize" value="0" min="0">
+            </div>
+            <div class="filter-field">
+              <label for="input-maxsize" data-i18n="max_size">Max Size (MB)</label>
+              <input type="number" id="input-maxsize" value="" min="0" placeholder="No limit">
+            </div>
+            <div class="filter-field">
+              <label for="opt-exclude-folders" data-i18n="opt_exclude_folders">Excluded Folders</label>
+              <input type="text" id="opt-exclude-folders" placeholder="e.g. node_modules, .git, AppData">
+            </div>
+            <div class="filter-field">
+              <label for="opt-exclude-exts" data-i18n="opt_exclude_exts">Excluded Extensions</label>
+              <input type="text" id="opt-exclude-exts" placeholder="e.g. ini, sys, dll, tmp">
+            </div>
+            <div class="filter-field">
+              <label for="opt-similarity" data-i18n="opt_similarity">Similarity Sensitivity (%)</label>
+              <input type="range" id="opt-similarity" min="80" max="100" value="90" step="1" oninput="document.getElementById('sim-val').textContent = this.value + '%'">
+              <span id="sim-val" style="font-size:11px;font-family:var(--font-mono);color:var(--accent);">90%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             DISTINCT HERO SCAN BUTTON (CENTER OF ATTENTION)
+             ============================================================ -->
+        <div class="hero-scan-centerpiece">
+          <button id="btn-scan" class="hero-scan-btn" disabled>
+            <div class="hero-scan-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" clip-rule="evenodd"/>
+              </svg>
+              <div class="hero-pulse-ring"></div>
+            </div>
+            <div class="hero-scan-text">
+              <span class="hero-scan-title" data-i18n="btn_start_scan">Scan for Duplicates</span>
+              <span id="hero-scan-sub" class="hero-scan-subtitle" data-i18n="scan_ready_sub">Select folders and click to scan</span>
+            </div>
+          </button>
+
+          <!-- Cancel Scan Button -->
+          <button id="btn-cancel" class="btn btn-danger-pill" style="display:none;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M4.5 7.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-9Z" clip-rule="evenodd"/>
+            </svg>
+            <span data-i18n="btn_cancel_scan">Cancel Scan</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Live Scan Progress Bar -->
+      <div id="progress-container" class="card progress-card" style="display:none;">
+        <div class="progress-info-row">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="spinner-ring"></div>
+            <span id="progress-phase" class="progress-phase-title">Scanning...</span>
+          </div>
+          <span id="progress-counter" class="progress-counter-badge">0 / 0</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+        <div id="progress-file" class="progress-file-text">-</div>
+      </div>
+
+      <!-- Results & Metrics Section (Shown after scan) -->
+      <div id="results-section" class="results-section">
+        
+        <!-- Sleek Metrics Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="val" id="stat-scanned">0</div>
+            <div class="lbl" data-i18n="stat_scanned">Items Scanned</div>
+          </div>
+          <div class="stat-card">
+            <div class="val" id="stat-groups">0</div>
+            <div class="lbl" data-i18n="stat_groups">Duplicate Groups</div>
+          </div>
+          <div class="stat-card">
+            <div class="val" id="stat-duplicates">0</div>
+            <div class="lbl" data-i18n="stat_duplicates">Duplicate Items</div>
+          </div>
+          <div class="stat-card wasted-card">
+            <div class="val wasted-val" id="stat-wasted">0 B</div>
+            <div class="lbl" data-i18n="stat_wasted">Reclaimable Disk Space</div>
+          </div>
+        </div>
+
+        <!-- Table Viewport with Virtual Scrolling -->
+        <div class="card table-viewport-card">
+          <!-- Toolbar with Smart Rules and Actions -->
+          <div class="table-toolbar">
+            <div class="rule-buttons-row">
+              <button id="rule-keep-newest" class="btn btn-sm btn-ghost" disabled>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="rule_keep_newest">Keep Newest</span>
+              </button>
+              <button id="rule-keep-oldest" class="btn btn-sm btn-ghost" disabled>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3.375 3C2.339 3 1.5 3.84 1.5 4.875v.75c0 1.036.84 1.875 1.875 1.875h17.25c1.035 0 1.875-.84 1.875-1.875v-.75C22.5 3.839 21.66 3 20.625 3H3.375Z"/>
+                  <path fill-rule="evenodd" d="m3.087 9 .54 9.176A3 3 0 0 0 6.62 21h10.757a3 3 0 0 0 2.995-2.824L20.913 9H3.087Zm6.163 3.75A.75.75 0 0 1 10 12h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="rule_keep_oldest">Keep Oldest</span>
+              </button>
+              <button id="rule-keep-master" class="btn btn-sm btn-ghost" disabled>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="rule_keep_master">Keep in Master</span>
+              </button>
+              <button id="rule-keep-largest" class="btn btn-sm btn-ghost" disabled>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12 2.25a.75.75 0 0 1 .75.75v.756a49.106 49.106 0 0 1 9.152 1 .75.75 0 0 1-.152 1.485h-1.918l2.474 10.124a.75.75 0 0 1-.375.84A6.723 6.723 0 0 1 18.75 18a6.723 6.723 0 0 1-3.181-.795.75.75 0 0 1-.375-.84l2.474-10.124H12.75v13.28c1.293.076 2.534.343 3.697.776a.75.75 0 0 1-.262 1.453h-8.37a.75.75 0 0 1-.262-1.453c1.162-.433 2.404-.7 3.697-.775V6.24H6.332l2.474 10.124a.75.75 0 0 1-.375.84A6.723 6.723 0 0 1 5.25 18a6.723 6.723 0 0 1-3.181-.795.75.75 0 0 1-.375-.84L4.168 6.241H2.25a.75.75 0 0 1-.152-1.485 49.105 49.105 0 0 1 9.152-1V3a.75.75 0 0 1 .75-.75Zm4.878 13.543 1.872-7.662 1.872 7.662h-3.744Zm-9.756 0L5.25 8.131l-1.872 7.662h3.744Z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="rule_keep_largest">Keep Largest</span>
+              </button>
+              <button id="btn-select-all" class="btn btn-sm btn-ghost" disabled>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="select_all">Select All</span>
+              </button>
+              <button id="btn-deselect-all" class="btn btn-sm btn-ghost" disabled>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm3 10.5a.75.75 0 0 0 0-1.5H9a.75.75 0 0 0 0 1.5h6Z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="deselect_all">Deselect All</span>
+              </button>
+            </div>
+
+            <!-- Sleek Search Input -->
+            <div class="search-input-wrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" clip-rule="evenodd"/>
+              </svg>
+              <input type="text" id="input-search" class="search-input" placeholder="Filter by name, path, hash, extension..." data-i18n-ph="search_placeholder" disabled>
+            </div>
+          </div>
+
+          <!-- Actions Bar with Clean Badges and Buttons -->
+          <div class="actions-summary-bar">
+            <span id="selected-summary-badge" class="badge-selection">0 items selected (0 B)</span>
+
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <!-- Recycle Bin Button -->
+              <button id="btn-trash-selected" class="btn btn-danger-glow" disabled>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="btn_trash_selected">Send to Native Recycle Bin</span>
+              </button>
+
+              <!-- NTFS Hardlinks Button -->
+              <button id="btn-hardlink-selected" class="btn btn-warning-glow" disabled>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M19.902 4.098a3.75 3.75 0 0 0-5.304 0l-4.5 4.5a3.75 3.75 0 0 0 1.035 6.037.75.75 0 0 1-.646 1.353 5.25 5.25 0 0 1-1.449-8.45l4.5-4.5a5.25 5.25 0 1 1 7.424 7.424l-1.757 1.757a.75.75 0 1 1-1.06-1.06l1.757-1.757a3.75 3.75 0 0 0 0-5.304Zm-7.389 4.267a.75.75 0 0 1 1-.353 5.25 5.25 0 0 1 1.449 8.45l-4.5 4.5a5.25 5.25 0 1 1-7.424-7.424l1.757-1.757a.75.75 0 1 1 1.06 1.06l-1.757 1.757a3.75 3.75 0 1 0 5.304 5.304l4.5-4.5a3.75 3.75 0 0 0-1.035-6.037.75.75 0 0 1-.354-1Z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="btn_hardlink_selected">Replace with NTFS Hardlinks</span>
+              </button>
+
+              <!-- Exports Group -->
+              <div class="exports-pill-group">
+                <button id="btn-export-csv" class="btn btn-xs btn-ghost" disabled>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75Zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd"/>
+                  </svg>
+                  <span>CSV</span>
+                </button>
+                <button id="btn-export-json" class="btn btn-xs btn-ghost" disabled>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75Zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd"/>
+                  </svg>
+                  <span>JSON</span>
+                </button>
+                <button id="btn-export-html" class="btn btn-xs btn-ghost" disabled>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75Zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd"/>
+                  </svg>
+                  <span>HTML</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Modern Table Column Headers -->
+          <div class="dup-row table-header-row">
+            <div class="dup-col-cb"><input type="checkbox" id="cb-master-header" disabled></div>
+            <div class="dup-col-name" data-i18n="th_file">Filename / Directory</div>
+            <div class="dup-col-path" data-i18n="th_path">Path</div>
+            <div class="dup-col-size" data-i18n="th_size">Size</div>
+            <div class="dup-col-badge" data-i18n="th_status">Status</div>
+            <div class="dup-col-actions" data-i18n="th_actions">Actions</div>
+          </div>
+
+          <!-- Virtual Scroll Viewport -->
+          <div id="virtual-viewport" class="virtual-scroll-container">
+            <div id="virtual-content" class="virtual-scroll-content">
+              <div id="no-results-placeholder" class="no-results-state" data-i18n="status_ready">
+                Ready to scan. Select source folders and click Scan for Duplicates.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Visual Analytics (Modern Glass Dashboard) -->
+    <section id="view-analytics" class="view-panel">
+      <div class="view-header">
+        <div class="view-title">
+          <h1 data-i18n="nav_analytics">Visual Analytics</h1>
+          <p>Interactive storage breakdown, duplicate distribution, and category charts</p>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <!-- Chart 1: Donut Savings Chart -->
+        <div class="chart-card glass-panel">
+          <div class="chart-header">
+            <h3 data-i18n="chart_storage_title">Disk Storage &amp; Reclaimable Savings</h3>
+            <span id="chart-savings-pct" class="badge badge-duplicate">0% Waste</span>
+          </div>
+
+          <div class="donut-wrap">
+            <div class="donut-svg-container">
+              <svg class="donut-svg" width="130" height="130" viewBox="0 0 100 100">
+                <circle class="donut-ring-bg" cx="50" cy="50" r="38" fill="transparent" stroke-width="14"></circle>
+                <circle id="donut-segment-clean" class="donut-segment" cx="50" cy="50" r="38" fill="transparent" stroke="#10b981" stroke-width="14" stroke-dasharray="238.76" stroke-dashoffset="0"></circle>
+                <circle id="donut-segment-waste" class="donut-segment" cx="50" cy="50" r="38" fill="transparent" stroke="#f43f5e" stroke-width="14" stroke-dasharray="0 238.76" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="donut-center-badge">
+                <span id="donut-center-pct">0%</span>
+                <span class="donut-center-sub">Waste</span>
+              </div>
+            </div>
+
+            <div class="chart-legend">
+              <div class="legend-item">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="legend-dot" style="background:#f43f5e;"></div>
+                  <span data-i18n="chart_wasted">Reclaimable Waste</span>
+                </div>
+                <strong id="legend-waste-val" style="font-family:var(--font-mono);color:#f43f5e;">0 B</strong>
+              </div>
+
+              <div class="legend-item">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="legend-dot" style="background:#10b981;"></div>
+                  <span data-i18n="chart_clean">Kept / Unique Files</span>
+                </div>
+                <strong id="legend-clean-val" style="font-family:var(--font-mono);color:#10b981;">0 B</strong>
+              </div>
+
+              <div class="legend-item" style="border-top:1px solid var(--border);padding-top:6px;margin-top:2px;">
+                <span style="color:var(--text-muted);">Total Scanned</span>
+                <strong id="legend-total-val" style="font-family:var(--font-mono);">0 B</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 2: Category Breakdown Bars -->
+        <div class="chart-card glass-panel">
+          <div class="chart-header">
+            <h3 data-i18n="chart_categories_title">Duplicates by Content Category</h3>
+            <span style="font-size:11px;color:var(--text-muted);">Click to filter list</span>
+          </div>
+
+          <div id="category-bars-list" class="bar-breakdown-list">
+            <div style="color:var(--text-muted);font-size:12px;padding:40px 0;text-align:center;" data-i18n="chart_no_data">
+              Run a scan to generate interactive visual charts.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Advanced Options -->
+    <section id="view-options" class="view-panel">
+      <div class="view-header">
+        <div class="view-title">
+          <h1 data-i18n="options_title">Advanced Scan &amp; Clean Options</h1>
+          <p data-i18n="options_desc">Fine-tune scan behavior, exclusion rules, and disk cleanup preferences</p>
+        </div>
+      </div>
+
+      <div class="card glass-panel" style="max-width:720px;">
+        <!-- General Options -->
+        <div class="option-setting-row">
+          <div class="option-setting-info">
+            <h4 data-i18n="opt_subfolders">Scan Subfolders Recursively</h4>
+            <p data-i18n="opt_subfolders_desc">Traverse subdirectories recursively within designated source folders.</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="opt-recursive" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="option-setting-row">
+          <div class="option-setting-info">
+            <h4 data-i18n="opt_ignore_hidden">Ignore Hidden &amp; System Files</h4>
+            <p data-i18n="opt_ignore_hidden_desc">Skips hidden files and system caches for faster processing.</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="opt-ignore-hidden" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="option-setting-row">
+          <div class="option-setting-info">
+            <h4 data-i18n="opt_auto_newest">Automatically Pre-select 'Keep Newest'</h4>
+            <p data-i18n="opt_auto_newest_desc">Applies Keep Newest rule automatically as soon as scan finishes.</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="opt-auto-newest" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="option-setting-row">
+          <div class="option-setting-info">
+            <h4 data-i18n="opt_delete_empty">Clean up Empty Folders after Recycle</h4>
+            <p data-i18n="opt_delete_empty_desc">Automatically removes folders left completely empty after duplicate recycling.</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="opt-delete-empty">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <!-- Simulation / Dry Run Option (NEW FEATURE) -->
+        <div class="option-setting-row" style="border-top:1px solid var(--border);padding-top:14px;">
+          <div class="option-setting-info">
+            <h4 style="color:var(--accent);" data-i18n="opt_dry_run">Simulation / Dry-Run Mode</h4>
+            <p data-i18n="opt_dry_run_desc">Simulate duplicate cleanup to view freed space without deleting or altering files.</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="opt-dry-run">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Smart Rules Guide -->
+    <section id="view-rules" class="view-panel">
+      <div class="view-header">
+        <div class="view-title">
+          <h1 data-i18n="smart_rules_title">One-Click Smart Rules</h1>
+          <p>Automate safe duplicate selection without manually reviewing thousands of files</p>
+        </div>
+      </div>
+
+      <div class="card glass-panel" style="display:flex;flex-direction:column;gap:14px;max-width:760px;">
+        <div class="rule-guide-card">
+          <h3 style="color:var(--accent);margin-bottom:4px;" data-i18n="rule_keep_newest">Keep Newest (Recycle Older)</h3>
+          <p style="color:var(--text-secondary);font-size:12px;line-height:1.6;">
+            Identifies the file with the most recent modification timestamp in each duplicate cluster and preserves it. All older duplicates, repacks, and legacy copies are marked for recycling.
+          </p>
+        </div>
+
+        <div class="rule-guide-card" style="border-top:1px solid var(--border);padding-top:12px;">
+          <h3 style="color:var(--accent);margin-bottom:4px;" data-i18n="rule_keep_oldest">Keep Oldest (Recycle Newer)</h3>
+          <p style="color:var(--text-secondary);font-size:12px;line-height:1.6;">
+            Protects the original creation copy of the asset and marks newly downloaded or copied instances for recycling.
+          </p>
+        </div>
+
+        <div class="rule-guide-card" style="border-top:1px solid var(--border);padding-top:12px;">
+          <h3 style="color:var(--accent);margin-bottom:4px;" data-i18n="rule_keep_master">Keep in Master Folder (Clean Others)</h3>
+          <p style="color:var(--text-secondary);font-size:12px;line-height:1.6;">
+            Protects your primary reference directory (e.g. Master Drive or Main Assets Library). Any file existing inside the master directory is locked as the keeper, and duplicate files on external disks, downloads, or staging folders are selected for clean-up.
+          </p>
+        </div>
+
+        <div class="rule-guide-card" style="border-top:1px solid var(--border);padding-top:12px;">
+          <h3 style="color:var(--accent);margin-bottom:4px;" data-i18n="rule_keep_largest">Keep Largest / Highest Quality</h3>
+          <p style="color:var(--text-secondary);font-size:12px;line-height:1.6;">
+            Optimized for Smart Content and Media modes: keeps uncompressed, high-bitrate, or complete editions, discarding downscaled duplicates or partial repacks.
+          </p>
+        </div>
+
+        <div class="rule-guide-card" style="border-top:1px solid var(--border);padding-top:12px;">
+          <h3 style="color:var(--warning);margin-bottom:4px;" data-i18n="btn_hardlink_selected">Advanced NTFS Hardlink Replacement</h3>
+          <p style="color:var(--text-secondary);font-size:12px;line-height:1.6;" data-i18n="confirm_hardlink">
+            Replaces duplicate files with NTFS Hardlinks. Both paths will point directly to the exact same Master File Table (MFT) record on disk. This frees disk space immediately while keeping all folder shortcuts and dependent project paths 100% operational.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: Settings -->
+    <section id="view-settings" class="view-panel">
+      <div class="view-header">
+        <div class="view-title">
+          <h1 data-i18n="settings_title">Preferences</h1>
+          <p>Customize app appearance and language</p>
+        </div>
+      </div>
+
+      <div class="card glass-panel" style="max-width:580px;">
+        <div class="option-group" style="margin-bottom:16px;">
+          <label for="select-theme" data-i18n="theme_label">Theme</label>
+          <select id="select-theme">
+            <option value="dark" data-i18n="theme_dark">Dark Modern</option>
+            <option value="amoled" data-i18n="theme_amoled">AMOLED Pitch Black</option>
+            <option value="midnight" data-i18n="theme_midnight">Midnight Blue</option>
+            <option value="light" data-i18n="theme_light">Light Clean</option>
+          </select>
+        </div>
+
+        <div class="option-group">
+          <label for="select-lang" data-i18n="lang_label">Language</label>
+          <select id="select-lang">
+            <option value="en" data-i18n="lang_en">English</option>
+            <option value="ar" data-i18n="lang_ar">العربية (Arabic)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: About -->
+    <section id="view-about" class="view-panel">
+      <div class="view-header">
+        <div class="view-title">
+          <h1 data-i18n="about_title">About Enki Duplicates Finder</h1>
+          <p data-i18n="developer_credit">Developed by Mahdi Kareem</p>
+        </div>
+      </div>
+
+      <div class="card glass-panel" style="max-width:640px;text-align:center;padding:32px 24px;">
+        <div class="about-icon-glow">
+          <img src="app-icon.svg" alt="Enki Duplicates Finder" width="90" height="90">
+        </div>
+        <h2 style="font-size:20px;margin-bottom:6px;" data-i18n="app_name">Enki Duplicates Finder</h2>
+        <span class="badge badge-keeper" style="margin-bottom:14px;padding:4px 12px;font-size:11px;">Version 1.0.0 (Tauri Native)</span>
+        <p style="color:var(--text-secondary);font-size:12.5px;line-height:1.7;margin-bottom:20px;" data-i18n="about_desc">
+          A professional, high-performance desktop duplicate scanning and disk cleanup tool built with native Rust/Tauri, Worker Threads, and high-density UI virtual scrolling.
+        </p>
+
+        <div style="font-size:11px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px;" data-i18n="copyright">
+          2026 Enki Duplicates Finder. All rights reserved.
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </div> <!-- /.app-body-container -->
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Media Preview Modal -->
+  <div id="media-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;">
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);max-width:85vw;max-height:85vh;padding:16px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="modal-title" style="font-size:12px;color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Preview</strong>
+        <button id="modal-close" class="btn btn-sm btn-ghost" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" style="display:flex;align-items:center;justify-content:center;overflow:hidden;"></div>
+    </div>
+  </div>
+
+  <!-- Floating Circular Scan Action Button (Magnifying Glass) -->
+  <button id="fab-scan" class="fab-scan-btn" title="Scan Entire Computer (or Staged Targets)" aria-label="Scan">
+    <svg id="fab-scan-icon" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 4.18 12.06l4.28 4.28a.75.75 0 1 0 1.06-1.06l-4.28-4.28A6.75 6.75 0 0 0 10.5 3.75Zm-5.25 6.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Z" clip-rule="evenodd"/>
+    </svg>
+    <span class="fab-tooltip" data-i18n="fab_tooltip">Scan Entire Computer (or Staged Targets)</span>
+  </button>
+
+  <!-- Storage Drive Selection Modal -->
+  <div id="drive-modal" class="drive-modal-backdrop" style="display:none;">
+    <div class="drive-modal-box">
+      <div class="drive-modal-header">
+        <div class="drive-modal-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent);">
+            <path d="M19.5 21a3 3 0 0 0 3-3v-4.5a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3V18a3 3 0 0 0 3 3h15ZM1.5 10.146V6a3 3 0 0 1 3-3h15a3 3 0 0 1 3 3v4.146A4.483 4.483 0 0 0 19.5 9h-15a4.483 4.483 0 0 0-3 1.146Z" />
+          </svg>
+          <span data-i18n="drives_modal_title">Select Storage Drives to Scan</span>
+        </div>
+        <button id="btn-close-drives-modal" class="btn btn-sm btn-ghost" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drive-modal-body">
+        <div class="drive-select-all-row">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="chk-select-all-drives" class="drive-card-checkbox">
+            <strong data-i18n="drives_select_all">Select All Drives</strong>
+          </label>
+          <span id="drives-count-summary" style="font-size:11px;color:var(--text-muted);"></span>
+        </div>
+        <div id="drive-cards-container" class="drive-cards-list">
+          <!-- Dynamically populated drive cards -->
+        </div>
+      </div>
+
+      <div class="drive-modal-footer">
+        <button id="btn-cancel-drives" class="btn btn-ghost" data-i18n="cancel">Cancel</button>
+        <button id="btn-confirm-drives" class="btn btn-primary" data-i18n="add_selected_drives">Add Selected Drives</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
