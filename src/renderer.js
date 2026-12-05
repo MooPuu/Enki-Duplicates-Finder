@@ -188,10 +188,18 @@
     } catch {}
   }
 
+  const ICON_SUN_DUOTONE = `<path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity="0.2"/><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/>`;
+  const ICON_MOON_DUOTONE = `<path d="M210.69,158.18A88,88,0,1,1,97.82,45.31,96.08,96.08,0,0,0,192,160,96.78,96.78,0,0,0,210.69,158.18Z" opacity="0.2"/><path d="M240,96a8,8,0,0,1-8,8H216v16a8,8,0,0,1-16,0V104H184a8,8,0,0,1,0-16h16V72a8,8,0,0,1,16,0V88h16A8,8,0,0,1,240,96ZM144,56h8v8a8,8,0,0,0,16,0V56h8a8,8,0,0,0,0-16h-8V32a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16Zm72.77,97a8,8,0,0,1,1.43,8A96,96,0,1,1,95.07,37.8a8,8,0,0,1,10.6,9.06A88.07,88.07,0,0,0,209.14,150.33,8,8,0,0,1,216.77,153Zm-19.39,14.88c-1.79.09-3.59.14-5.38.14A104.11,104.11,0,0,1,88,64c0-1.79,0-3.59.14-5.38A80,80,0,1,0,197.38,167.86Z"/>`;
+
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     const sel = $("#select-theme");
     if (sel) sel.value = theme;
+    const icon = $("#quick-theme-icon");
+    const btn = $("#btn-quick-theme");
+    const isLight = theme === "light";
+    if (icon) icon.innerHTML = isLight ? ICON_MOON_DUOTONE : ICON_SUN_DUOTONE;
+    if (btn) btn.title = isLight ? "Switch to Dark Theme" : "Switch to Light Theme";
   }
 
   function applyLanguage(lang) {
@@ -199,6 +207,8 @@
     document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
     const sel = $("#select-lang");
     if (sel) sel.value = lang;
+    const quickLangLbl = $("#quick-lang-label");
+    if (quickLangLbl) quickLangLbl.textContent = lang === "ar" ? "عربي" : "EN";
 
     // Apply i18n text
     $$("[data-i18n]").forEach((el) => {
@@ -256,14 +266,10 @@
       const item = document.createElement("div");
       item.className = "staged-chip";
       item.innerHTML = `
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent);flex-shrink:0;">
-          <path d="M19.5 21a3 3 0 0 0 3-3v-4.5a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3V18a3 3 0 0 0 3 3h15ZM1.5 10.146V6a3 3 0 0 1 3-3h5.379a2.25 2.25 0 0 1 1.59.659l2.122 2.121c.14.141.331.22.53.22H19.5a3 3 0 0 1 3 3v1.146A4.483 4.483 0 0 0 19.5 9h-15a4.483 4.483 0 0 0-3 1.146Z"/>
-        </svg>
+        <svg width="14" height="14" style="color:var(--ios-blue);flex-shrink:0;" viewBox="0 0 256 256" fill="currentColor"><path d="M128,80H32V56a8,8,0,0,1,8-8H92.69a8,8,0,0,1,5.65,2.34Z" opacity="0.2"/><path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM92.69,56l16,16H40V56ZM216,200H40V88H216Z"/></svg>
         <span class="staged-chip-name" title="${folder}">${folder}</span>
         <button class="staged-chip-del" data-del-idx="${idx}" aria-label="Remove">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
-            <path fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/>
-          </svg>
+          <svg width="12" height="12" viewBox="0 0 256 256" fill="currentColor"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z" opacity="0.2"/><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
         </button>
       `;
       item.querySelector("button").addEventListener("click", () => {
@@ -431,9 +437,7 @@
           <div class="dup-row group-header" style="position:absolute;top:${topPx}px;left:0;right:0;height:${ROW_HEIGHT}px;">
             <div class="dup-col-cb"></div>
             <div class="dup-col-name" style="font-size:11px;display:flex;align-items:center;gap:5px;">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent);flex-shrink:0;">
-                <path d="M19.5 21a3 3 0 0 0 3-3v-4.5a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3V18a3 3 0 0 0 3 3h15ZM1.5 10.146V6a3 3 0 0 1 3-3h5.379a2.25 2.25 0 0 1 1.59.659l2.122 2.121c.14.141.331.22.53.22H19.5a3 3 0 0 1 3 3v1.146A4.483 4.483 0 0 0 19.5 9h-15a4.483 4.483 0 0 0-3 1.146Z"/>
-              </svg>
+              <svg width="14" height="14" style="color:var(--ios-blue);flex-shrink:0;" viewBox="0 0 256 256" fill="currentColor"><path d="M128,80H32V56a8,8,0,0,1,8-8H92.69a8,8,0,0,1,5.65,2.34Z" opacity="0.2"/><path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM92.69,56l16,16H40V56ZM216,200H40V88H216Z"/></svg>
               <span><strong>Group ${row.groupIndex + 1}: ${row.label}</strong></span>
             </div>
             <div class="dup-col-path"></div>
@@ -474,9 +478,7 @@
             <div class="dup-col-badge">${statusBadge}</div>
             <div class="dup-col-actions">
               <button class="btn btn-sm btn-ghost btn-open-folder" data-path="${p}" title="${t("open_folder")}" aria-label="${t("open_folder")}">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19.906 9c.382 0 .749.057 1.094.162V9a3 3 0 0 0-3-3h-3.879a.75.75 0 0 1-.53-.22L11.47 3.66A2.25 2.25 0 0 0 9.879 3H6a3 3 0 0 0-3 3v3.162A3.756 3.756 0 0 1 4.094 9h15.812ZM4.094 10.5a2.25 2.25 0 0 0-2.227 2.568l.857 6A2.25 2.25 0 0 0 4.951 21H19.05a2.25 2.25 0 0 0 2.227-1.932l.857-6a2.25 2.25 0 0 0-2.227-2.568H4.094Z"/>
-                </svg>
+                <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M208,88v24H69.77a8,8,0,0,0-7.59,5.47L32,208V64a8,8,0,0,1,8-8H93.33a8,8,0,0,1,4.8,1.6L128,80h72A8,8,0,0,1,208,88Z" opacity="0.2"/><path d="M245,110.64A16,16,0,0,0,232,104H216V88a16,16,0,0,0-16-16H130.67L102.94,51.2a16.14,16.14,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V208a8,8,0,0,0,8,8H211.1a8,8,0,0,0,7.59-5.47l28.49-85.47A16.05,16.05,0,0,0,245,110.64ZM93.34,64,123.2,86.4A8,8,0,0,0,128,88h72v16H69.77a16,16,0,0,0-15.18,10.94L40,158.7V64Zm112,136H43.1l26.67-80H232Z"/></svg>
               </button>
             </div>
           </div>
@@ -810,19 +812,37 @@
       });
     });
 
-    // Theme Switch
+    // Theme Switch (Settings Dropdown + Quick Header Toggle)
     $("#select-theme").addEventListener("change", (e) => {
       prefs.theme = e.target.value;
       applyTheme(prefs.theme);
       saveAppPrefs();
     });
 
-    // Language Switch
+    const btnQuickTheme = $("#btn-quick-theme");
+    if (btnQuickTheme) {
+      btnQuickTheme.addEventListener("click", () => {
+        prefs.theme = prefs.theme === "light" ? "dark" : "light";
+        applyTheme(prefs.theme);
+        saveAppPrefs();
+      });
+    }
+
+    // Language Switch (Settings Dropdown + Quick Header Toggle)
     $("#select-lang").addEventListener("change", (e) => {
       prefs.language = e.target.value;
       applyLanguage(prefs.language);
       saveAppPrefs();
     });
+
+    const btnQuickLang = $("#btn-quick-lang");
+    if (btnQuickLang) {
+      btnQuickLang.addEventListener("click", () => {
+        prefs.language = prefs.language === "ar" ? "en" : "ar";
+        applyLanguage(prefs.language);
+        saveAppPrefs();
+      });
+    }
 
     // Segmented Mode Pills
     $$(".mode-pill").forEach((pill) => {
@@ -881,9 +901,7 @@
         card.innerHTML = `
           <input type="checkbox" class="drive-card-checkbox" data-index="${idx}" ${isSelected ? "checked" : ""}>
           <div class="drive-card-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19.5 21a3 3 0 0 0 3-3v-4.5a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3V18a3 3 0 0 0 3 3h15ZM1.5 10.146V6a3 3 0 0 1 3-3h15a3 3 0 0 1 3 3v4.146A4.483 4.483 0 0 0 19.5 9h-15a4.483 4.483 0 0 0-3 1.146Z" />
-            </svg>
+            <svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M216,152v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8H208A8,8,0,0,1,216,152ZM208,48H48a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V56A8,8,0,0,0,208,48Z" opacity="0.2"/><path d="M208,136H48a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,64H48V152H208v48Zm0-160H48A16,16,0,0,0,32,56v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40Zm0,64H48V56H208v48ZM192,80a12,12,0,1,1-12-12A12,12,0,0,1,192,80Zm0,96a12,12,0,1,1-12-12A12,12,0,0,1,192,176Z"/></svg>
           </div>
           <div class="drive-card-info">
             <div class="drive-card-name-row">
@@ -1347,13 +1365,13 @@
     if (scanning) {
       fab.classList.add("scanning");
       if (fabIcon) {
-        fabIcon.innerHTML = `<path fill-rule="evenodd" d="M4.5 7.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-9Z" clip-rule="evenodd"/>`;
+        fabIcon.innerHTML = `<path d="M128,32a96,96,0,1,0,96,96A96,96,0,0,0,128,32Zm32,128H96V96h64Z" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM160,88H96a8,8,0,0,0-8,8v64a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V96A8,8,0,0,0,160,88Zm-8,64H104V104h48Z"/>`;
       }
       if (tooltip) tooltip.textContent = t("cancel") || "Stop Scan";
     } else {
       fab.classList.remove("scanning");
       if (fabIcon) {
-        fabIcon.innerHTML = `<path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 4.18 12.06l4.28 4.28a.75.75 0 1 0 1.06-1.06l-4.28-4.28A6.75 6.75 0 0 0 10.5 3.75Zm-5.25 6.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Z" clip-rule="evenodd"/>`;
+        fabIcon.innerHTML = `<path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" opacity="0.2"/><path d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/>`;
       }
       if (tooltip) tooltip.textContent = t("fab_tooltip");
     }

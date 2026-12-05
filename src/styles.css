@@ -3391,3 +3391,271 @@ input[type="range"]::-webkit-slider-thumb:hover {
   background: var(--slider-track);
   border-radius: 9999px;
 }
+
+
+/* =====================================================================
+   COMPACT MODERN TIDY-UP & QUICK DARK/LIGHT HEADER CONTROLS
+   ===================================================================== */
+
+.global-top-bar,
+[data-theme="light"] .global-top-bar {
+  height: 50px;
+  padding: 6px 14px 2px;
+}
+
+.global-brand-center {
+  padding: 4px 14px 4px 6px;
+  gap: 9px;
+}
+
+.global-brand-logo-wrap,
+[data-theme="light"] .global-brand-logo-wrap {
+  width: 30px;
+  height: 30px;
+}
+
+.global-brand-title,
+[data-theme="light"] .global-brand-title {
+  font-size: 14px;
+}
+
+/* Floating Quick Actions (Top Right in LTR, Top Left in RTL) */
+.global-top-actions {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 60;
+}
+
+[dir="rtl"] .global-top-actions {
+  right: auto;
+  left: 16px;
+}
+
+.glass-circle-btn,
+.glass-lang-btn {
+  height: 34px;
+  border-radius: 9999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s var(--spring), background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.glass-circle-btn {
+  width: 34px;
+  padding: 0;
+}
+
+.glass-lang-btn {
+  padding: 0 11px;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.glass-circle-btn:hover,
+.glass-lang-btn:hover {
+  background: var(--glass-bg-strong);
+  color: var(--ios-blue);
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: var(--glass-specular), var(--glass-shadow-hover);
+}
+
+.glass-circle-btn:active,
+.glass-lang-btn:active {
+  transform: scale(0.96);
+}
+
+/* Compact App Body & Sidebar */
+.app-body-container {
+  height: calc(100vh - 50px);
+  padding: 6px 12px 12px;
+  gap: 12px;
+}
+
+.sidebar,
+[data-theme="light"] .sidebar {
+  width: 184px;
+  border-radius: 20px;
+  padding: 10px 8px;
+}
+
+.nav-btn,
+[data-theme="light"] .nav-btn {
+  padding: 8px 12px;
+  gap: 9px;
+  font-size: 12px;
+}
+
+.main-view {
+  padding: 2px 4px 18px;
+  gap: 12px;
+}
+
+.view-panel {
+  gap: 12px;
+}
+
+/* Compact Hero Staging Card & Drop Canvas */
+.hero-staging-card,
+[data-theme="light"] .hero-staging-card {
+  padding: 14px 16px;
+  gap: 10px;
+  border-radius: 20px;
+}
+
+.modern-drop-canvas,
+[data-theme="light"] .modern-drop-canvas {
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+
+.drop-icon-pulse {
+  width: 42px;
+  height: 42px;
+}
+
+.drop-canvas-inner {
+  gap: 5px;
+}
+
+.drop-canvas-inner h3 {
+  font-size: 13.5px;
+}
+
+.drop-canvas-inner p {
+  font-size: 11px;
+}
+
+.drop-actions-row {
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.drop-actions-row .btn {
+  padding: 6px 13px;
+  font-size: 11.5px;
+}
+
+.master-folder-pill-card,
+[data-theme="light"] .master-folder-pill-card {
+  padding: 5px 12px;
+  font-size: 11.5px;
+}
+
+.scope-presets-row {
+  gap: 6px;
+}
+
+.preset-chip {
+  padding: 4px 11px;
+  font-size: 11px;
+}
+
+.segmented-mode-bar,
+[data-theme="light"] .segmented-mode-bar {
+  padding: 4px;
+}
+
+.mode-pill {
+  padding: 6px 10px;
+  font-size: 11.5px;
+  gap: 6px;
+}
+
+.mode-description-badge {
+  padding: 5px 12px;
+  font-size: 11px;
+}
+
+.hero-scan-centerpiece {
+  margin-top: 2px;
+}
+
+.hero-scan-btn,
+[data-theme="light"] .hero-scan-btn {
+  padding: 9px 22px;
+  gap: 12px;
+}
+
+.hero-scan-title {
+  font-size: 13.5px;
+}
+
+.hero-scan-subtitle {
+  font-size: 10.5px;
+}
+
+/* Compact Stats & Table Viewport */
+.results-section {
+  gap: 10px;
+}
+
+.stats-grid {
+  gap: 10px;
+}
+
+.stat-card,
+[data-theme="light"] .stat-card {
+  padding: 10px 14px;
+  border-radius: 16px;
+}
+
+.stat-card .val {
+  font-size: 18px;
+}
+
+.stat-card .lbl {
+  font-size: 10.5px;
+  margin-top: 2px;
+}
+
+.table-viewport-card {
+  border-radius: 20px;
+  min-height: 290px;
+}
+
+.table-toolbar,
+[data-theme="light"] .table-toolbar {
+  padding: 8px 12px;
+  gap: 8px;
+}
+
+.actions-summary-bar,
+[data-theme="light"] .actions-summary-bar {
+  padding: 8px 12px;
+  gap: 8px;
+}
+
+.virtual-scroll-container {
+  height: 360px;
+}
+
+/* Native <option> readability across Dark & Light themes */
+option {
+  background: #141826;
+  color: #f4f6fb;
+}
+
+[data-theme="light"] option {
+  background: #ffffff;
+  color: #0c0d12;
+}
+
+/* Phosphor Duotone SVG alignment polish */
+svg {
+  vertical-align: middle;
+}
